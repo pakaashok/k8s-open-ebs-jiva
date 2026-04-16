@@ -1,0 +1,35 @@
+apiVersion: openebs.io/v1
+kind: JivaVolumePolicy
+metadata:
+  name: jiva-policy-replicated
+  namespace: openebs
+spec:
+  replicaSC: openebs-hostpath
+  target:
+    replicationFactor: 2
+    disableMonitor: false
+    auxResources:
+      requests:
+        memory: "64Mi"
+        cpu: "50m"
+      limits:
+        memory: "128Mi" 
+        cpu: "100m"
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+            - key: openebs.io/component
+              operator: In
+              values:
+              - jiva-replica
+          topologyKey: "kubernetes.io/hostname"
+  replica:
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "50m"
+      limits:
+        memory: "256Mi"
+        cpu: "200m"

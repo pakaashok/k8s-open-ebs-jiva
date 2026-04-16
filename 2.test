@@ -1,0 +1,23 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+# Press Ctrl+C first to stop the watch, then run:
+#═══════════════════════════════════════════════════════════════════════════════
+
+# Check if deployment exists
+echo "=== Deployments in openebs namespace ==="
+kubectl get deployments -n openebs
+
+# Check deployment details
+echo ""
+echo "=== Jiva Operator Deployment Details ==="
+kubectl describe deployment jiva-operator -n openebs
+
+# Check for any pods (even failed ones)
+echo ""
+echo "=== ALL Pods in openebs namespace ==="
+kubectl get pods -n openebs
+
+# Check events in namespace
+echo ""
+echo "=== Recent Events in openebs namespace ==="
+kubectl get events -n openebs --sort-by='.lastTimestamp' | tail -20

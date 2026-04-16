@@ -1,0 +1,36 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "============================================"
+echo "      JIVA INSTALLATION STATUS"
+echo "============================================"
+
+echo ""
+echo "=== 1. All OpenEBS Pods ==="
+kubectl get pods -n openebs -o wide
+
+echo ""
+echo "=== 2. Jiva CRDs ==="
+kubectl get crd | grep jiva
+
+echo ""
+echo "=== 3. Jiva Volume Policy ==="
+kubectl get jivavolumepolicy -n openebs
+
+echo ""
+echo "=== 4. StorageClasses ==="
+kubectl get sc
+
+echo ""
+echo "=== 5. CSI Driver ==="
+kubectl get csidriver | grep jiva
+
+echo ""
+echo "============================================"
+echo "   Expected Pods:"
+echo "   ✅ jiva-operator (1)"
+echo "   ✅ openebs-localpv-provisioner (1)"
+echo "   ✅ openebs-jiva-csi-controller (1)"
+echo "   ✅ openebs-jiva-csi-node (1 per worker)"
+echo "============================================"

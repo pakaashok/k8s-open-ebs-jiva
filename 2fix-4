@@ -1,0 +1,13 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== Restarting Jiva Operator ==="
+kubectl rollout restart deployment jiva-operator -n openebs
+
+# Wait for it to be ready
+kubectl rollout status deployment jiva-operator -n openebs
+
+echo ""
+echo "=== Operator Running ==="
+kubectl get pods -n openebs -l app=jiva-operator

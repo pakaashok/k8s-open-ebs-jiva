@@ -1,0 +1,34 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "============================================"
+echo "      JIVA VOLUME DIAGNOSTIC"
+echo "============================================"
+
+echo ""
+echo "=== 1. Jiva Volume ==="
+kubectl get jivavolume -n openebs
+
+echo ""
+echo "=== 2. Jiva Volume YAML (status section) ==="
+kubectl get jivavolume -n openebs -o jsonpath='{.items[0].status}' | python3 -m json.tool 2>/dev/null || kubectl get jivavolume -n openebs -o yaml | grep -A 30 "status:"
+
+echo ""
+echo "=== 3. All Pods in openebs ==="
+kubectl get pods -n openebs -o wide
+
+echo ""
+echo "=== 4. Jiva Operator Logs ==="
+kubectl logs -n openebs deployment/jiva-operator --tail=40
+
+echo ""
+echo "=== 5. Events in openebs namespace ==="
+kubectl get events -n openebs --sort-by='.lastTimestamp' | tail -20
+
+echo ""
+echo "=== 6. PVCs in openebs namespace (for replicas) ==="
+kubectl get pvc -n openebs
+
+echo ""
+echo "============================================"

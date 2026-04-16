@@ -1,0 +1,29 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+cat <<EOF | kubectl apply -f -
+---
+apiVersion: openebs.io/v1
+kind: JivaVolumePolicy
+metadata:
+  name: jiva-policy-replicated
+  namespace: openebs
+spec:
+  replicaSC: openebs-hostpath
+  target:
+    replicationFactor: 2    # Data replicated to 2 workers!
+    disableMonitor: false
+  replica:
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        cpu: "200m"
+        memory: "256Mi"
+EOF
+
+echo ""
+echo "=== Jiva Volume Policy Created ==="
+kubectl get jivavolumepolicy -n openebs

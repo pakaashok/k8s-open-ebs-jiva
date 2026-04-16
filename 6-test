@@ -1,0 +1,11 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+# Check current status
+echo "=== Current OpenEBS Pods ==="
+kubectl get pods -n openebs
+
+# If both Running, proceed to CSI driver
+echo ""
+echo "Ready to continue with Jiva CSI Driver? (both pods should be Running)"

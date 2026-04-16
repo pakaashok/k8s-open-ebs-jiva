@@ -1,0 +1,15 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== OpenEBS Pods ==="
+kubectl get pods -n openebs
+
+# Expected (both Running, 0 restarts):
+# NAME                                           READY   STATUS    RESTARTS   AGE
+# jiva-operator-xxxxxxxxx-xxxxx                  1/1     Running   0          ...
+# openebs-localpv-provisioner-xxxxxxxxx-xxxxx    1/1     Running   0          ...
+
+echo ""
+echo "=== Verify No More CrashLoopBackOff ==="
+kubectl get pods -n openebs -o wide

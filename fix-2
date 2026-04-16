@@ -1,0 +1,24 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== Step 1: Cleaning up ==="
+
+# Delete MySQL
+kubectl delete deployment mysql -n database --ignore-not-found
+kubectl delete pvc mysql-jiva-pvc -n database --ignore-not-found
+
+# Delete Jiva volumes
+kubectl delete jivavolume -n openebs --all --ignore-not-found
+
+# Wait
+sleep 5
+
+# Delete Jiva components
+kubectl delete deployment jiva-operator -n openebs --ignore-not-found
+kubectl delete deployment openebs-jiva-csi-controller -n openebs --ignore-not-found
+kubectl delete daemonset openebs-jiva-csi-node -n openebs --ignore-not-found
+
+echo ""
+echo "=== Remaining Pods ==="
+kubectl get pods -n openebs

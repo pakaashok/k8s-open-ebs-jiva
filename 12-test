@@ -1,0 +1,73 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+# Ensure database namespace and secret exist
+kubectl create namespace database --dry-run=client -o yaml | kubectl apply -f -
+kubectl create secret generic mysql-secret \
+  --namespace=database \
+  --from-literal=root-password=rootpass123 \
+  --dry-run=client -o yaml | kubectl apply -f -
+
+# Create MySQL with Jiva storage
+cat <<EOF | kubectl apply -f -
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-jiva-pvc
+  namespace: database
+spec:
+  storageClassName: openebs-jiva-replicated
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: root-password
+          ports:
+            - containerPort: 3306
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 1
+              memory: 1Gi
+      volumes:
+        - name: mysql-data
+          persistentVolumeClaim:
+            claimName: mysql-jiva-pvc
+EOF
+
+echo ""
+echo "=== Watching ALL pods (Jiva will create replica pods) ==="
+kubectl get pods -n openebs -w

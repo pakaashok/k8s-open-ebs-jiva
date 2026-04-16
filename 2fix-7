@@ -1,0 +1,19 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE - SHARE THIS
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== 1. JivaVolumePolicy ==="
+kubectl get jivavolumepolicy -n openebs -o yaml
+
+echo ""
+echo "=== 2. JivaVolume ==="
+kubectl get jivavolume -n openebs -o yaml
+
+echo ""
+echo "=== 3. All Pods ==="
+kubectl get pods -n openebs -o wide
+kubectl get pods -n database -o wide
+
+echo ""
+echo "=== 4. Operator Logs ==="
+kubectl logs -n openebs -l app=jiva-operator --tail=30

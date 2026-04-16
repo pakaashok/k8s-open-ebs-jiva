@@ -1,0 +1,14 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE (First Terminal)
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== JivaVolume Status ==="
+kubectl get jivavolume -n openebs
+
+echo ""
+echo "=== JivaVolume Details ==="
+kubectl get jivavolume -n openebs -o yaml | grep -A 30 "spec:"
+
+echo ""
+echo "=== All Pods ==="
+kubectl get pods -n openebs -o wide

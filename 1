@@ -1,0 +1,17 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+# Check pod logs (see why it's crashing)
+echo "=== LocalPV Provisioner Logs ==="
+kubectl logs -n openebs openebs-localpv-provisioner-65675d578d-nfm2v --tail=30
+
+# Check previous crashed container logs
+echo ""
+echo "=== Previous Container Logs (before crash) ==="
+kubectl logs -n openebs openebs-localpv-provisioner-65675d578d-nfm2v --previous --tail=30
+
+# Describe pod for events
+echo ""
+echo "=== Pod Events ==="
+kubectl describe pod -n openebs openebs-localpv-provisioner-65675d578d-nfm2v | grep -A 20 "Events:"

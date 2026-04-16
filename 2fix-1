@@ -1,0 +1,14 @@
+#═══════════════════════════════════════════════════════════════════════════════
+# 🔵 RUN ON: MASTER NODE
+#═══════════════════════════════════════════════════════════════════════════════
+
+echo "=== JivaVolumePolicy ==="
+kubectl get jivavolumepolicy -n openebs
+
+echo ""
+echo "=== JivaVolumePolicy Details ==="
+kubectl describe jivavolumepolicy jiva-policy-replicated -n openebs
+
+echo ""
+echo "=== StorageClass Details ==="
+kubectl get sc openebs-jiva-replicated -o yaml
